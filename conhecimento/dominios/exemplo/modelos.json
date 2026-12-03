@@ -1,0 +1,16 @@
+[
+  {
+    "id": "modelo:MORTALIDADE",
+    "tipo": "modelo",
+    "titulo": "Contexto do modelo de exemplo de mortalidade em UTI",
+    "fonte": "Domínio fictício de exemplo, criado para documentar o formato e para os testes automatizados.",
+    "texto": "Modelo fictício de mortalidade em UTI: classificador explicado com SHAP (contribuições em log-odds). Classe 1 = Óbito; classe 0 = Sobrevida. Limiar operacional: 0.12. A classe positiva (óbito) é desfavorável: contribuição SHAP positiva aumenta o risco de óbito previsto, e contribuição negativa o reduz. O escore é uma estimativa estatística de apoio à avaliação clínica e não substitui o julgamento da equipe."
+  },
+  {
+    "id": "modelo:EXTUBACAO",
+    "tipo": "modelo",
+    "titulo": "Contexto do modelo de exemplo de sucesso na extubação",
+    "fonte": "Domínio fictício de exemplo, criado para documentar o formato e para os testes automatizados.",
+    "texto": "Modelo fictício de sucesso na extubação: classificador explicado com SHAP (contribuições em log-odds). Classe 1 = Sucesso na extubação; classe 0 = Insucesso. Limiar operacional: 0.84. A classe positiva é favorável: contribuição SHAP positiva aumenta a chance de sucesso prevista. O escore é uma estimativa estatística de apoio à avaliação clínica e não substitui o julgamento da equipe."
+  }
+]

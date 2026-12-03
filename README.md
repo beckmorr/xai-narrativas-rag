@@ -82,7 +82,7 @@ curl -X POST http://localhost:8005/api/explicar/ \
   -d '{
     "pipeline": "json",
     "tipo_grafico": "shap_waterfall",
-    "dominio": "medidec",
+    "dominio": "exemplo",
     "modelo": {
       "nome": "Mortalidade em UTI",
       "classe_positiva": "Óbito",
@@ -143,7 +143,7 @@ app/                  código do serviço
   renderizacao.py     desenho dos gráficos a partir do JSON
 conhecimento/
   geral/              métodos SHAP e LIME, guias de leitura dos gráficos e salvaguardas
-  dominios/medidec/   glossário das variáveis clínicas e contexto dos modelos do MediDec
+  dominios/exemplo/   domínio fictício que mostra o formato (usado nos testes)
 ferramentas/          geração dos casos de teste e da base do domínio a partir do MediDec
 avaliacao/            scripts do protocolo de inspeção (execução, codificação cega, análise
                       das notas e LLM como juiz)
@@ -155,8 +155,11 @@ tests/                testes automatizados, sem acesso à rede (LLM simulado)
 
 Para usar o módulo com outra ferramenta, crie uma pasta em `conhecimento/dominios/<nome>/` com
 um `glossario.json` (nome e definição de cada variável) e um `modelos.json` (o que cada modelo
-prevê, classes e limiar), seguindo o formato da pasta `medidec`, e envie `"dominio": "<nome>"`
+prevê, classes e limiar), seguindo o formato da pasta `exemplo`, e envie `"dominio": "<nome>"`
 no pedido.
+
+O domínio do MediDec, usado no TCC, não está no repositório. Quem tiver acesso ao MediDec pode
+recriá-lo a partir dos metadados dos modelos com `ferramentas/gerar_conhecimento_medidec.py`.
 
 ## Testes
 

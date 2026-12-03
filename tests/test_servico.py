@@ -18,9 +18,9 @@ from app.recuperacao import recuperar
 from app.referencia import construir_referencia, resumir_como_no_grafico
 from app.verificacao import nucleo_titulo, verificar
 
-MODELO_MORT = ModeloInfo(id="BASEPACIENTES21D", nome="Mortalidade", classe_positiva="Óbito",
+MODELO_MORT = ModeloInfo(id="MORTALIDADE", nome="Mortalidade", classe_positiva="Óbito",
                          classe_negativa="Sobrevida", classe_positiva_desfavoravel=True, threshold=0.12)
-MODELO_EVM = ModeloInfo(id="EVM", nome="Sucesso em Extubação", classe_positiva="Sucesso na extubação",
+MODELO_EVM = ModeloInfo(id="EXTUBACAO", nome="Sucesso em Extubação", classe_positiva="Sucesso na extubação",
                         classe_negativa="Insucesso na extubação", classe_positiva_desfavoravel=False, threshold=0.84)
 
 
@@ -102,21 +102,21 @@ def test_resumo_agrupa_como_o_waterfall():
 
 
 def test_recuperacao_tres_estrategias():
-    base = carregar_base("medidec")
+    base = carregar_base("exemplo")
     dados = shap_dados()
     docs = recuperar(base, "shap_waterfall", MODELO_MORT, dados, dados.contribuicoes)
     por_estrategia = {}
     for d in docs:
         por_estrategia.setdefault(d.estrategia, []).append(d.doc.id)
     assert por_estrategia["exata"] == ["nPropDiasVM", "cFaixaEtaria", "nPropDiasTempCorpElevada"]
-    assert {"guia_shap_waterfall", "escala_log_odds", "modelo:BASEPACIENTES21D",
+    assert {"guia_shap_waterfall", "escala_log_odds", "modelo:MORTALIDADE",
             "salvaguardas_uso_seguro"} <= set(por_estrategia["fixa"])
     assert len(por_estrategia["similaridade"]) == 2
-    assert "modelo:EVM" not in [d.doc.id for d in docs]
+    assert "modelo:EXTUBACAO" not in [d.doc.id for d in docs]
 
 
 def test_busca_tolera_acento_lido_da_imagem():
-    base = carregar_base("medidec")
+    base = carregar_base("exemplo")
     assert base.id_canonico("cFaixaEtaría") == "cFaixaEtaria"
     assert base.buscar_exato("nPropDiasPAMHipér").id == "nPropDiasPAMHiper"
 
@@ -139,7 +139,7 @@ def test_grafo_refaz_ate_aprovar(monkeypatch):
 
     monkeypatch.setattr(grafo, "gerar", llm_falso)
     r = grafo.explicar(PedidoExplicacao(pipeline="json", tipo_grafico="shap_waterfall",
-                                        dominio="medidec", modelo=MODELO_MORT, grafico=shap_dados()))
+                                        dominio="exemplo", modelo=MODELO_MORT, grafico=shap_dados()))
     assert r.verificacao.aprovada and r.verificacao.tentativas == 2
     assert "foi reprovada" in prompts[1]  # a 2ª tentativa recebe os motivos
     assert r.dados_usados.probabilidade == pytest.approx(0.2494, abs=1e-3)  # sigmoide de f(x) = -1,102
@@ -168,7 +168,7 @@ def test_pipeline_imagem_extrai_e_avalia(monkeypatch):
     imagens = []
     monkeypatch.setattr(grafo, "gerar", lambda c, p, img=None: imagens.append(img) or TEXTO_BOM)
     r = grafo.explicar(PedidoExplicacao(
-        pipeline="imagem", tipo_grafico="shap_waterfall", dominio="medidec", modelo=MODELO_MORT,
+        pipeline="imagem", tipo_grafico="shap_waterfall", dominio="exemplo", modelo=MODELO_MORT,
         grafico=shap_dados(), imagem_base64="iVBORw0KGgo=", llm={"provedor": "groq", "modelo": "visao"},
     ))
     assert imagens == [None]  # por padrão a imagem vai só para a extração
@@ -303,7 +303,7 @@ def test_prompt_pede_texto_direto():
 def test_todo_documento_da_base_tem_fonte():
     from app.conhecimento import carregar_base
 
-    base = carregar_base("medidec")
+    base = carregar_base("exemplo")
     assert [d.id for d in base.documentos if not d.fonte] == []
 
 
@@ -319,7 +319,7 @@ def global_dados(n: int = 12) -> DadosGrafico:
 def test_global_mostra_todas_as_variaveis_e_usa_o_guia_global(monkeypatch):
     prompts = []
     monkeypatch.setattr(grafo, "gerar", lambda c, p, img=None: prompts.append(p) or TEXTO_BOM)
-    r = grafo.explicar(PedidoExplicacao(pipeline="json", tipo_grafico="shap_global", dominio="medidec",
+    r = grafo.explicar(PedidoExplicacao(pipeline="json", tipo_grafico="shap_global", dominio="exemplo",
                                         modelo=MODELO_MORT, grafico=global_dados()))
     assert r.verificacao.aprovada
     ids = [f.id for f in r.fontes]
@@ -338,7 +338,7 @@ def test_api_renderiza_o_global():
 def test_linha_base_sem_rag_nao_usa_base_nem_glossario(monkeypatch):
     prompts = []
     monkeypatch.setattr(grafo, "gerar", lambda c, p, img=None: prompts.append(p) or TEXTO_BOM)
-    r = grafo.explicar(PedidoExplicacao(pipeline="json", tipo_grafico="shap_waterfall", dominio="medidec",
+    r = grafo.explicar(PedidoExplicacao(pipeline="json", tipo_grafico="shap_waterfall", dominio="exemplo",
                                         modelo=MODELO_MORT, grafico=shap_dados(), usar_rag=False))
     assert r.fontes == [] and r.verificacao.aprovada
     assert "BASE DE CONHECIMENTO" not in prompts[0] and "ventilação mecânica" not in prompts[0]
@@ -359,7 +359,7 @@ def beeswarm_dados() -> DadosGrafico:
 def test_beeswarm_leva_faixa_e_sentido_ao_prompt_com_o_guia_proprio(monkeypatch):
     prompts = []
     monkeypatch.setattr(grafo, "gerar", lambda c, p, img=None: prompts.append(p) or TEXTO_BOM)
-    r = grafo.explicar(PedidoExplicacao(pipeline="json", tipo_grafico="shap_beeswarm", dominio="medidec",
+    r = grafo.explicar(PedidoExplicacao(pipeline="json", tipo_grafico="shap_beeswarm", dominio="exemplo",
                                         modelo=MODELO_MORT, grafico=beeswarm_dados()))
     assert r.verificacao.aprovada
     assert "guia_shap_beeswarm" in [f.id for f in r.fontes if f.estrategia == "fixa"]

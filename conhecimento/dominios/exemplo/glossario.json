@@ -1,0 +1,73 @@
+[
+  {
+    "id": "nPropDiasVM",
+    "tipo": "variavel",
+    "titulo": "Proporção de dias em ventilação mecânica",
+    "fonte": "Domínio fictício de exemplo, criado para documentar o formato e para os testes automatizados.",
+    "texto": "nPropDiasVM: Proporção de dias em ventilação mecânica. Fração dos dias de internação em que o paciente esteve em ventilação mecânica invasiva (0 a 1).",
+    "modelos": [
+      "MORTALIDADE",
+      "EXTUBACAO"
+    ]
+  },
+  {
+    "id": "cFaixaEtaria",
+    "tipo": "variavel",
+    "titulo": "Faixa etária",
+    "fonte": "Domínio fictício de exemplo, criado para documentar o formato e para os testes automatizados.",
+    "texto": "cFaixaEtaria: Faixa etária. Faixa de idade do paciente na admissão, codificada em categorias ordenadas.",
+    "modelos": [
+      "MORTALIDADE",
+      "EXTUBACAO"
+    ],
+    "codigos": {
+      "0": "18 a 44 anos",
+      "1": "45 a 64 anos",
+      "2": "65 anos ou mais"
+    }
+  },
+  {
+    "id": "nPropDiasTempCorpElevada",
+    "tipo": "variavel",
+    "titulo": "Proporção de dias com temperatura corporal elevada",
+    "fonte": "Domínio fictício de exemplo, criado para documentar o formato e para os testes automatizados.",
+    "texto": "nPropDiasTempCorpElevada: Proporção de dias com temperatura corporal elevada. Fração dos dias de internação com registro de febre (0 a 1).",
+    "modelos": [
+      "MORTALIDADE",
+      "EXTUBACAO"
+    ]
+  },
+  {
+    "id": "nPropDiasPAMHiper",
+    "tipo": "variavel",
+    "titulo": "Proporção de dias com pressão arterial média elevada",
+    "fonte": "Domínio fictício de exemplo, criado para documentar o formato e para os testes automatizados.",
+    "texto": "nPropDiasPAMHiper: Proporção de dias com pressão arterial média elevada. Fração dos dias de internação com pressão arterial média acima da faixa de referência (0 a 1).",
+    "modelos": [
+      "MORTALIDADE",
+      "EXTUBACAO"
+    ]
+  },
+  {
+    "id": "nPropDiasUreiaHiper",
+    "tipo": "variavel",
+    "titulo": "Proporção de dias com ureia elevada",
+    "fonte": "Domínio fictício de exemplo, criado para documentar o formato e para os testes automatizados.",
+    "texto": "nPropDiasUreiaHiper: Proporção de dias com ureia elevada. Fração dos dias de internação com ureia sérica acima da faixa de referência (0 a 1).",
+    "modelos": [
+      "MORTALIDADE",
+      "EXTUBACAO"
+    ]
+  },
+  {
+    "id": "nMediaKcalKgDia_3d",
+    "tipo": "variavel",
+    "titulo": "Oferta calórica média nos últimos 3 dias",
+    "fonte": "Domínio fictício de exemplo, criado para documentar o formato e para os testes automatizados.",
+    "texto": "nMediaKcalKgDia_3d: Oferta calórica média nos últimos 3 dias. Média de quilocalorias por quilo de peso por dia oferecidas ao paciente nos três dias mais recentes.",
+    "modelos": [
+      "MORTALIDADE",
+      "EXTUBACAO"
+    ]
+  }
+]
