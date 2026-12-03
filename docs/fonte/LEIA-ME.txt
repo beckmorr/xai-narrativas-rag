@@ -1,0 +1,4 @@
+Scripts que geram o Guia_narrative-service.pdf (para atualizar o guia depois de mudanças):
+  python -m venv /tmp/pdfenv && /tmp/pdfenv/bin/pip install reportlab pypdf
+  ../../.venv/bin/python diagramas.py <pasta_tmp>          # desenha as 2 figuras
+  /tmp/pdfenv/bin/python gerar_pdf.py <pasta_tmp> ../../casos_teste ../Guia_narrative-service.pdf

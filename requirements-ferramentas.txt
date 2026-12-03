@@ -1,0 +1,6 @@
+# Só para os scripts de ferramentas/ (geração de casos de teste com LIME a partir dos modelos do MediDec)
+-r requirements.txt
+xgboost>=3.0
+lime>=0.2.0.1
+pandas>=2.2
+reportlab>=4.0  # avaliacao/caderno: cadernos em PDF da avaliação

@@ -1,0 +1,51 @@
+[
+  {
+    "id": "metodo_shap",
+    "tipo": "metodo",
+    "titulo": "Fundamentos do SHAP (SHapley Additive exPlanations)",
+    "fonte": "Lundberg e Lee (2017); documentação da biblioteca shap (shap.readthedocs.io).",
+    "texto": "O SHAP explica uma predição individual distribuindo a diferença entre a saída do modelo para este paciente, f(x), e o valor esperado do modelo, E[f(X)], entre as variáveis de entrada. A distribuição segue os valores de Shapley da teoria dos jogos cooperativos. A propriedade central é a aditividade: valor esperado + soma de todas as contribuições SHAP = saída do modelo para o paciente. Uma contribuição positiva empurra a saída na direção da classe positiva do modelo (a classe 1); uma contribuição negativa empurra na direção da classe negativa (a classe 0). Se a classe positiva é desfavorável (por exemplo, óbito), contribuição positiva significa aumento de risco; se a classe positiva é favorável (por exemplo, sucesso na extubação), contribuição positiva significa melhora do prognóstico previsto. O valor absoluto de uma contribuição mede o quanto aquela variável deslocou a predição deste paciente. As contribuições descrevem o comportamento do modelo, e não relações de causa e efeito no paciente: elas dizem por que o modelo produziu esta saída, e não por que o paciente evoluirá de certa forma."
+  },
+  {
+    "id": "escala_log_odds",
+    "tipo": "metodo",
+    "titulo": "Escala log-odds das contribuições SHAP em modelos de árvore (XGBoost)",
+    "fonte": "Lundberg e Lee (2017); documentação das bibliotecas shap (TreeExplainer) e xgboost, que expressam a saída de classificadores binários em log-odds.",
+    "texto": "Em classificadores XGBoost explicados com TreeExplainer, as contribuições SHAP, o valor esperado E[f(X)] e a saída f(x) são expressos em log-odds (logito), e não em probabilidade. A conversão para probabilidade é p = 1 / (1 + e^(-f(x))). Por isso, uma contribuição de +0,5 não significa +0,5 ponto percentual nem +50% de probabilidade: ela soma 0,5 ao logito, e o efeito em probabilidade depende de onde o paciente está na curva logística. Um f(x) igual a 0 corresponde a probabilidade de 50%; valores negativos correspondem a probabilidades abaixo de 50% e valores positivos, acima. O valor esperado E[f(X)] em log-odds corresponde aproximadamente à probabilidade média do modelo na base de referência. Ao narrar, os números SHAP devem ser apresentados como contribuições na escala do modelo (log-odds), e a probabilidade final deve ser citada separadamente quando informada, sem converter contribuições individuais em pontos percentuais."
+  },
+  {
+    "id": "guia_shap_waterfall",
+    "tipo": "guia_grafico",
+    "titulo": "Guia de leitura do gráfico SHAP Waterfall",
+    "fonte": "Documentação da biblioteca shap (shap.plots.waterfall) e observação dos gráficos Waterfall gerados pelo MediDec. Redigido pelo autor.",
+    "texto": "O gráfico Waterfall (cascata) mostra a explicação de um único paciente. A leitura começa embaixo, no valor esperado do modelo, indicado como E[f(X)] no eixo horizontal, e termina no topo, na saída do modelo para o paciente, indicada como f(x). Cada linha é uma variável, com o valor observado do paciente escrito à esquerda do nome (no formato 'valor = variável'). Cada barra é uma seta horizontal que desloca a saída: barras vermelhas apontando para a direita têm contribuição positiva, e barras azuis apontando para a esquerda têm contribuição negativa (quando as cores estão invertidas para um desfecho favorável, a direção da seta continua indicando o sinal). O número escrito junto a cada barra é a contribuição SHAP daquela variável. As variáveis aparecem ordenadas de cima para baixo pelo valor absoluto da contribuição, e as menos importantes são agrupadas em uma linha final do tipo 'N other features', que soma as contribuições restantes. A soma de E[f(X)] com todas as barras resulta exatamente em f(x). Erros comuns de leitura: confundir E[f(X)] (média do modelo, igual para todos os pacientes) com f(x) (saída deste paciente); ler o valor observado da variável como se fosse a contribuição; e inverter o sinal da contribuição."
+  },
+  {
+    "id": "guia_shap_global",
+    "tipo": "guia_grafico",
+    "titulo": "Guia de leitura do gráfico de importância global SHAP",
+    "fonte": "Documentação da biblioteca shap (shap.plots.bar) e observação do gráfico de importância global gerado pelo MediDec. Redigido pelo autor.",
+    "texto": "O gráfico de importância global SHAP resume o modelo no conjunto de pacientes, e não um paciente individual. Cada barra é uma variável, e o comprimento da barra é a média do valor absoluto das suas contribuições SHAP (|SHAP| médio) em todos os pacientes avaliados, na mesma escala da saída do modelo (em modelos de árvore XGBoost, log-odds). As variáveis aparecem ordenadas da mais importante, no topo, para a menos importante, e o gráfico mostra só as mais importantes (por exemplo, as 20 primeiras). A importância indica o quanto a variável costuma alterar a predição, mas não o sentido: como é a média de valores absolutos, uma variável importante pode aumentar o risco em alguns pacientes e reduzi-lo em outros. Também não indica causalidade. Diferenças grandes entre barras vizinhas mostram que poucas variáveis concentram a maior parte do efeito. Erros comuns de leitura: dizer que uma variável importante aumenta o risco (o gráfico não mostra o sentido); tratar a importância como contribuição para um paciente específico; e somar as barras como se resultassem na probabilidade prevista."
+  },
+  {
+    "id": "guia_shap_beeswarm",
+    "tipo": "guia_grafico",
+    "titulo": "Guia de leitura do gráfico SHAP Summary (beeswarm)",
+    "fonte": "Documentação da biblioteca shap (shap.plots.beeswarm e shap.summary_plot) e observação do gráfico SHAP Summary gerado pelo MediDec. Redigido pelo autor.",
+    "texto": "O gráfico SHAP Summary, também chamado de beeswarm (enxame de abelhas), resume o modelo no conjunto de pacientes, e não um paciente individual. Cada linha é uma variável, e as variáveis aparecem ordenadas da mais importante, no topo, para a menos importante, pela média do valor absoluto das contribuições SHAP (|SHAP| médio), a mesma ordem do gráfico de barras de importância global. Cada ponto é um paciente: a posição horizontal é a contribuição SHAP daquela variável para aquele paciente, na escala da saída do modelo (em modelos de árvore XGBoost, log-odds), e a linha vertical no zero separa as contribuições que empurram a saída para a classe positiva (à direita) das que empurram para a classe negativa (à esquerda). A cor do ponto é o valor da variável no paciente, do azul (valor baixo) ao vermelho (valor alto). Por isso, ao contrário do gráfico de barras, o beeswarm mostra o sentido da relação: se os pontos vermelhos ficam à direita e os azuis à esquerda, valores altos da variável aumentam a saída; se é o contrário, valores altos a reduzem; se as cores se misturam dos dois lados, a relação não tem sentido único. Quando a classe positiva é desfavorável (ex.: óbito), aumentar a saída é aumentar o risco previsto. Onde os pontos se acumulam, a linha fica mais larga, o que mostra quantos pacientes têm contribuições parecidas; caudas longas indicam que poucos pacientes recebem contribuições grandes. Erros comuns de leitura: confundir a cor (valor da variável) com a posição (contribuição); afirmar o sentido sem conferir as cores; tratar o gráfico como explicação de um paciente; e interpretar o sentido como relação de causa, quando é uma associação aprendida pelo modelo."
+  },
+  {
+    "id": "metodo_lime",
+    "tipo": "metodo",
+    "titulo": "Fundamentos do LIME (Local Interpretable Model-agnostic Explanations)",
+    "fonte": "Ribeiro, Singh e Guestrin (2016); documentação da biblioteca lime.",
+    "texto": "O LIME, proposto por Ribeiro, Singh e Guestrin (2016), explica uma predição gerando amostras perturbadas ao redor do paciente, consultando o modelo original nessas amostras e ajustando, nessa vizinhança, um modelo substituto simples, em geral linear e ponderado pela proximidade. As variáveis aparecem como condições discretizadas, por exemplo 'nPropDiasVM > 0,50' ou '0,20 < nPropDiasUreiaHiper <= 0,50', que descrevem a faixa em que o valor do paciente se encontra. O peso de cada condição é o coeficiente do modelo substituto: peso positivo indica que estar nessa faixa aumenta a probabilidade prevista da classe explicada; peso negativo indica que a reduz. Diferenças importantes em relação ao SHAP: os pesos do LIME não têm a propriedade aditiva do SHAP, ou seja, não somam exatamente a diferença entre a predição e um valor base; o intercepto do modelo substituto não é o valor esperado do modelo original; os pesos dependem da amostragem aleatória e da definição da vizinhança, podendo variar entre execuções; e a qualidade do ajuste local (R²) pode ser baixa. Por isso, os pesos do LIME devem ser narrados como importância relativa local das condições, e nunca como contribuições aditivas que somam a probabilidade final."
+  },
+  {
+    "id": "guia_lime",
+    "tipo": "guia_grafico",
+    "titulo": "Guia de leitura do gráfico LIME",
+    "fonte": "Ribeiro, Singh e Guestrin (2016), documentação da biblioteca lime e observação dos gráficos LIME gerados pelo MediDec. Redigido pelo autor.",
+    "texto": "O gráfico LIME é um gráfico de barras horizontais. Cada barra corresponde a uma condição sobre uma variável (por exemplo, 'nPropDiasVM > 0,50'), e as condições são ordenadas de cima para baixo pelo valor absoluto do peso. Barras que apontam para a direita têm peso positivo e favorecem a classe explicada no título do gráfico; barras que apontam para a esquerda têm peso negativo e a desfavorecem. Em geral, barras de peso positivo e negativo têm cores diferentes. O comprimento da barra é o peso da condição no modelo substituto local. O título informa a classe explicada e, quando disponível, a probabilidade prevista pelo modelo original. Os pesos numéricos normalmente não aparecem escritos e precisam ser estimados pelo comprimento das barras em relação ao eixo horizontal. O texto deve citar as condições como faixas de valores, e não como valores exatos do paciente, e não deve somar os pesos para obter a probabilidade."
+  }
+]

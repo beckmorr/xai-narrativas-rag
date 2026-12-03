@@ -1,0 +1,16 @@
+[
+  {
+    "id": "salvaguardas_uso_seguro",
+    "tipo": "salvaguarda",
+    "titulo": "Diretrizes de segurança sobre os limites da explicação",
+    "fonte": "Guard prompt do ContextualSHAP (Dwiyanti, Wibisono e Nambo, 2025); princípios de segurança de Lee et al. (2025); FAQ de uso assistencial dos modelos do MediDec.",
+    "texto": "A explicação narrativa descreve o comportamento de um modelo estatístico de aprendizado de máquina para um paciente, e não constitui diagnóstico, prognóstico individual definitivo nem prescrição. Ela não deve recomendar condutas, tratamentos, doses, exames, limitação terapêutica ou mudanças de prescrição, nem sugerir que alterar uma variável alteraria o desfecho real do paciente, porque as contribuições são associações aprendidas pelo modelo e podem refletir confundimento por indicação. O texto deve citar apenas variáveis e valores presentes nos dados do gráfico e, quando um valor não estiver disponível ou não puder ser identificado com confiança, deve dizer isso explicitamente em vez de estimar ou inventar. A probabilidade prevista é uma estimativa com incerteza: um alerta indica risco acima do limiar, e não certeza do desfecho. A decisão é sempre da equipe responsável, que deve integrar a predição ao exame clínico e à evolução do paciente. Toda explicação termina com a ressalva de que o texto não substitui o julgamento clínico do profissional responsável."
+  },
+  {
+    "id": "salvaguardas_erros_comuns",
+    "tipo": "salvaguarda",
+    "titulo": "Erros de interpretação documentados na literatura",
+    "fonte": "Erros relatados por Lee et al. (2025), Martens et al. (2023) e Dwiyanti, Wibisono e Nambo (2025); erros de leitura do LIME discutidos na seção 2.2 do TCC.",
+    "texto": "Explicações de SHAP e LIME geradas por LLM apresentam erros recorrentes que devem ser evitados: inversão da polaridade de uma contribuição (dizer que uma variável aumenta o risco quando ela o reduz); confusão entre o valor esperado do modelo e a predição do paciente; leitura do valor observado da variável como se fosse a contribuição; conversão indevida de contribuições em log-odds para pontos percentuais; leitura dos pesos do LIME como contribuições aditivas do SHAP; descrição clínica imprecisa das variáveis; afirmações que vão além dos dados do gráfico, como causas, diagnósticos ou planos terapêuticos; e citação de variáveis que não aparecem no gráfico. Quando a classe positiva do modelo é um desfecho favorável, contribuições positivas melhoram o prognóstico previsto, e a narrativa deve deixar essa direção explícita."
+  }
+]

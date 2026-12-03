@@ -1,0 +1,59 @@
+[
+  {
+    "provedor": "groq",
+    "modelo": "openai/gpt-oss-120b",
+    "rotulo": "GPT-OSS 120B — Groq (gratuito)",
+    "visao": false,
+    "observacao": "Só texto: via JSON."
+  },
+  {
+    "provedor": "groq",
+    "modelo": "qwen/qwen3.8-27b",
+    "rotulo": "Qwen 3.8 27B — Groq (gratuito)",
+    "visao": true,
+    "max_tokens": 1000,
+    "observacao": "O plano gratuito limita a 1000 tokens de saída por minuto."
+  },
+  {
+    "provedor": "ollama",
+    "modelo": "gemma3:4b",
+    "rotulo": "Gemma 3 4B — Ollama (local)",
+    "visao": true,
+    "observacao": "Cabe na RTX 3050 de 6 GB. Instale com: ollama pull gemma3:4b"
+  },
+  {
+    "provedor": "ollama",
+    "modelo": "qwen2.5vl:7b",
+    "rotulo": "Qwen 2.5 VL 7B — Ollama (local)",
+    "visao": true,
+    "observacao": "Melhor leitura que o 4B, mas não cabe inteiro em 6 GB de VRAM (mais lento). Instale com: ollama pull qwen2.5vl:7b"
+  },
+  {
+    "provedor": "anthropic",
+    "modelo": "claude-opus-5-5",
+    "rotulo": "Claude Opus 5.5 — Anthropic (pago)",
+    "visao": true,
+    "observacao": "US$ 4 / 20 por milhão de tokens (entrada/saída)."
+  },
+  {
+    "provedor": "anthropic",
+    "modelo": "claude-sonnet-5-5",
+    "rotulo": "Claude Sonnet 5.5 — Anthropic (pago)",
+    "visao": true,
+    "observacao": "US$ 2 / 10 por milhão de tokens (entrada/saída)."
+  },
+  {
+    "provedor": "openai",
+    "modelo": "gpt-4o",
+    "rotulo": "GPT-4o — OpenAI (pago)",
+    "visao": true,
+    "observacao": "Modelo usado na literatura (PlotChain). Confirme o nome atual com ferramentas/testar_llm_visao.py --provedor openai."
+  },
+  {
+    "provedor": "gemini",
+    "modelo": "gemini-2.5-flash",
+    "rotulo": "Gemini 2.5 Flash — Google (pago)",
+    "visao": true,
+    "observacao": "Confirme o nome atual com ferramentas/testar_llm_visao.py --provedor gemini."
+  }
+]

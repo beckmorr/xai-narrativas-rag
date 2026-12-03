@@ -1,0 +1,22 @@
+# Ambiente e segredos
+.venv/
+venv/
+.env
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Dados derivados do MIMIC-IV (não podem ser redistribuídos)
+casos_teste/
+casos_teste_sem_uso/
+avaliacao/caderno/casos/
+avaliacao/caderno/casos_sem_uso/
+avaliacao/caderno/material.json
+avaliacao/caderno/textos_gerados.jsonl
+resultados/
+
+# Backups e saídas geradas
+*.bak*
+docs/*.pdf
