@@ -178,6 +178,10 @@ retenham os dados nem os usem para treinamento, ou use modelos locais (Ollama). 
 geradas são interpretações estatísticas do modelo preditivo e não substituem o julgamento
 clínico.
 
+## Licença
+
+Distribuído sob a licença MIT. Veja o arquivo [LICENSE](LICENSE).
+
 ## Como citar
 
 > PIRES, Anderson Morbeck. **Explicação de gráficos SHAP e LIME em linguagem natural com LLM e
